@@ -1,5 +1,7 @@
-﻿using DFM.BaseWeb.Models;
+using System.Runtime.CompilerServices;
+using DFM.BaseWeb.Models;
 
+[assembly: InternalsVisibleTo("DFM.Api.Tests")]
 namespace DFM.API.Models
 {
 	public class BaseApiModel : BaseModel
