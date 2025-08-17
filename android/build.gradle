@@ -19,6 +19,9 @@ buildscript {
 	ext.mockserver_version = '5.5.1'
 	ext.testrunner_version = '1.0.2'
 	ext.expresso_version = '3.0.2'
+	ext.firebase_version = '4.4.3'
+	ext.firebase_bom_version = '34.1.0'
+	ext.swipe_refresh_version = '1.1.0'
 
 	ext.dfm_version = "15.0.0.1"
 
@@ -29,6 +32,7 @@ buildscript {
 	dependencies {
 		classpath "com.android.tools.build:gradle:$gradle_version"
 		classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+		classpath "com.google.gms:google-services:$firebase_version"
 	}
 }
 
