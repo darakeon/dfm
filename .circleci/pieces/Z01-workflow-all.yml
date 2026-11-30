@@ -220,4 +220,11 @@
       - publish_terms:
           requires:
             - approve_deploy
+      - create_dependabots:
+          requires:
+            - change_version
+          filters:
+            branches:
+              only:
+                - main
 

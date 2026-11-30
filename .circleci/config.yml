@@ -1549,6 +1549,26 @@ jobs:
               --component-name=$CIRCLE_JOB \
               --target-version=$CIRCLE_BRANCH
 
+  create_dependabots:
+    docker:
+      - image: darakeon/github-cli
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Rewrite commit message if needed
+          path: .circleci/auto-merge
+          command: |
+            export EXISTS=$(git branch --list dependabots | wc -l)
+
+            if [ "$EXISTS" == "1" ]; then
+              echo "Wait, dependabots branch already exists..."
+              exit 0
+            fi
+
+            source ../../architecture/ci/config-git
+            git checkout -b dependabots origin/main
+            git push origin dependabots
 triggers:
   - schedule:
       cron: "0 * * * *"
@@ -1781,6 +1801,13 @@ workflows:
       - publish_terms:
           requires:
             - approve_deploy
+      - create_dependabots:
+          requires:
+            - change_version
+          filters:
+            branches:
+              only:
+                - main
 
   core:
     jobs:
