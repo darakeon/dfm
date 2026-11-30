@@ -13,7 +13,7 @@ name: "CodeQL"
 
 on:
   push:
-    branches: [ "main", "development" ]
+    branches: [ "main", "development", "dependabots" ]
   schedule:
     - cron: '20 1 * * 4'
 
