@@ -829,3 +829,5 @@ bc-jdk18on-bom-1.86.2-javadoc.jar
 bc-jdk18on-bom-1.86.2-sources.jar
 nativeruntime-dist-compat-1.0.20-javadoc.jar
 nativeruntime-dist-compat-1.0.20-sources.jar
+byte-buddy-parent-1.18.17-javadoc.jar
+byte-buddy-parent-1.18.17-sources.jar
