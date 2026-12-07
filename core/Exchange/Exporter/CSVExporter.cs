@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using CsvHelper;
-using CsvHelper.Configuration;
 using DFM.Entities;
 using DFM.Generic;
 using DFM.Generic.Datetime;
@@ -87,13 +85,13 @@ namespace DFM.Exchange.Exporter
 
 		private void write()
 		{
-			var config = new CsvConfiguration(CultureInfo.CurrentCulture)
+			var config = new CsvWriterOptions
 			{
-				NewLine = "\n"
+				NewLine = "\n",
 			};
 
 			using var writer = new StreamWriter(Path);
-			using var csv = new CsvWriter(writer, config);
+			using var csv = CsvWriter.Create(writer, config);
 
 			csv.WriteRecords(moves.OrderBy(s => s.Date));
 		}

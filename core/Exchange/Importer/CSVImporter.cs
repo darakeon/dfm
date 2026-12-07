@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using CsvHelper;
-using CsvHelper.Configuration;
-using CsvHelper.TypeConversion;
 using DFM.Entities;
 
 namespace DFM.Exchange.Importer
@@ -24,13 +21,12 @@ namespace DFM.Exchange.Importer
 
 			using TextReader reader = new StringReader(content);
 
-			var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+			var config = new CsvReaderOptions()
 			{
-				MissingFieldFound = null,
-				HeaderValidated = null,
+				MissingField = CsvMissingFieldHandling.ReturnEmpty,
 			};
 
-			using var csv = new CsvReader(reader, config);
+			using var csv = CsvReader.Create(reader, config);
 
 			Int16 line = 0;
 
@@ -42,13 +38,9 @@ namespace DFM.Exchange.Importer
 
 					readMove(csv, line);
 				}
-				catch (TypeConverterException exception)
+				catch (CsvFormatException exception)
 				{
-					addError(line, handleFieldError(exception));
-				}
-				catch (ReaderException exception)
-				{
-					addError(line, handleFieldError(exception));
+					addError(line, handleFieldError(csv, exception));
 				}
 			}
 
@@ -64,7 +56,7 @@ namespace DFM.Exchange.Importer
 					.ToList();
 
 			var hasNonValidHeaders =
-				csv.HeaderRecord
+				csv.Headers
 					.Any(h => !validHeaders.Contains(h));
 
 			if (hasNonValidHeaders)
@@ -100,10 +92,10 @@ namespace DFM.Exchange.Importer
 			MoveList.Add(move);
 		}
 
-		private ImporterError handleFieldError(TypeConverterException exception)
+		private ImporterError handleFieldError(CsvReader csv, CsvFormatException exception)
 		{
-			var name = exception.MemberMapData.Member.Name;
-			var value = exception.Text;
+			var name = csv.Headers[exception.FieldIndex];
+			var value = exception.Member;
 
 			switch (name)
 			{
@@ -137,14 +129,6 @@ namespace DFM.Exchange.Importer
 
 					throw exception;
 			}
-		}
-
-		private ImporterError handleFieldError(ReaderException exception)
-		{
-			if (exception.Data.Count == 0)
-				return ImporterError.Empty;
-
-			throw exception;
 		}
 
 		private void addError(Int16 line, ImporterError error)
