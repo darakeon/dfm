@@ -889,3 +889,7 @@ slf4j-bom-2.0.20-javadoc.jar
 slf4j-bom-2.0.20-sources.jar
 slf4j-parent-2.0.20-javadoc.jar
 slf4j-parent-2.0.20-sources.jar
+kotlin-gradle-plugins-bom-2.5.0-javadoc.jar
+kotlin-gradle-plugins-bom-2.5.0-sources.jar
+kotlin-stdlib-common-2.5.0-javadoc.jar
+kotlin-stdlib-common-2.5.0-sources.jar
