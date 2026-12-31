@@ -9,18 +9,18 @@ buildscript {
 
 	ext.java_version = JavaVersion.VERSION_17
 	ext.java_compat = JavaVersion.VERSION_17
-	ext.kotlin_version = '2.4.21'
+	ext.kotlin_version = '2.5.0'
 	ext.gradle_version = '9.4.0'
 	ext.play_version = '17.0.0'
 	ext.retrofit_version = '3.0.0'
-	ext.mockito_version = '5.24.0'
+	ext.mockito_version = '5.25.0'
 	ext.junit_version = '4.13.2'
 	ext.robolectric_version = '4.18.1'
 	ext.mockserver_version = '5.5.1'
 	ext.testrunner_version = '1.0.2'
 	ext.expresso_version = '3.0.2'
 
-	ext.dfm_version = "15.0.0.1"
+	ext.dfm_version = "15.0.0.2"
 
 	repositories {
 		google()
@@ -33,7 +33,7 @@ buildscript {
 }
 
 plugins {
-	id "org.owasp.dependencycheck" version "13.0.0"
+	id "org.owasp.dependencycheck" version "13.1.0"
 }
 
 dependencyCheck  {

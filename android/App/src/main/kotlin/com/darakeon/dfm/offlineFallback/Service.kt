@@ -148,7 +148,7 @@ abstract class Service<S: Service<S, O>, O: Serializable>(
 			}
 		}
 
-		private fun <O : Any, S: Service<S, O>> start(
+		private fun <O : Serializable, S: Service<S, O>> start(
 			context: Context,
 			type: KClass<S>,
 			extra: (Intent) -> Unit
